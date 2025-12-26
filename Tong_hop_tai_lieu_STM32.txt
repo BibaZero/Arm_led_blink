@@ -1,0 +1,36 @@
+
+NOTEPAD TỔNG HỢP TÀI LIỆU HỌC STM32F103 (REGISTER + GNU)
+
+1️⃣ Tài liệu chính cần đọc
+- STM32F103 Datasheet
+- RM0008 Reference Manual
+- ARM Cortex‑M3 Technical Reference Manual
+- CMSIS Documentation
+
+2️⃣ Công cụ cần cài
+- GCC ARM None EABI
+- Make
+- OpenOCD
+- STM32 ST‑Link Driver
+- VSCode (khuyến nghị)
+
+3️⃣ Nội dung kiến thức cốt lõi
+✔ Startup: Vector Table – Reset Handler – MSP – SystemInit
+✔ Linker: MEMORY – SECTIONS – .text – .data – .bss
+✔ GPIO + RCC
+✔ NVIC + SysTick
+✔ Timer + PWM
+✔ UART – SPI – I2C
+✔ DMA
+✔ Clock Tree + Low Power
+
+4️⃣ Nguyên tắc học hiệu quả
+- Luôn mở Reference Manual khi code
+- Không copy library khi chưa hiểu
+- Debug từng bước
+- Ghi chú thanh ghi đã dùng
+
+5️⃣ Gợi ý project cuối
+- Bộ điều khiển động cơ
+- Board cảm biến + giao tiếp UART/PC
+- PWM điều khiển LED + UART debug
