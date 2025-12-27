@@ -8,13 +8,33 @@ MEMORY
 
 SECTIONS
 {
+    /* --- VECTOR TABLE --- */
+    .isr_vector :
+    {
+        KEEP(*(.isr_vector))      /* BẮT BUỘC */
+    } > FLASH
+
+    /* --- CODE --- */
     .text :
     {
-        *(.isr_vector)
         *(.text*)
         *(.rodata*)
     } > FLASH
 
-    .data : { *(.data*) } > RAM
-    .bss  : { *(.bss*)  } > RAM
+    /* --- DATA --- */
+    .data : AT(ADDR(.text) + SIZEOF(.text))
+    {
+        _sdata = .;
+        *(.data*)
+        _edata = .;
+    } > RAM
+
+    /* --- BSS --- */
+    .bss :
+    {
+        _sbss = .;
+        *(.bss*)
+        *(COMMON)
+        _ebss = .;
+    } > RAM
 }
